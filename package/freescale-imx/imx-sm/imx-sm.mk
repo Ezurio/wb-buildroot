@@ -11,10 +11,12 @@ IMX_SM_LICENSE_FILES = LICENSE.txt
 
 IMX_SM_DEPENDENCIES = host-arm-gnu-toolchain
 IMX_SM_CONFIG = $(call qstrip,$(BR2_PACKAGE_IMX_SM_CONFIG))
+IMX_SM_MONITOR_MODE = $(call qstrip,$(BR2_PACKAGE_IMX_SM_MONITOR_MODE))
 
 IMX_SM_MAKE_ENV = \
 	SM_CROSS_COMPILE=$(HOST_DIR)/bin/arm-none-eabi- \
 	config=$(IMX_SM_CONFIG) \
+	M=$(IMX_SM_MONITOR_MODE) \
 	all
 
 define IMX_SM_BUILD_CMDS

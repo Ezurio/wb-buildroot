@@ -16,3 +16,12 @@ config BR2_PACKAGE_IMX_SM_CONFIG
 
       Available options:
       - mx95evk: i.MX95 Evaluation Kit
+
+config BR2_PACKAGE_IMX_SM_MONITOR_MODE
+    string "i.MX SM debug monitor mode"
+    depends on BR2_PACKAGE_IMX_SM
+    default "1"
+    help
+      Value passed to the System Manager build as M=. Set to 0 to
+      disable the debug monitor (not compiled in); any other value
+      builds it in.
